@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="AppleTitle" content="Adobe Document Creation Version">
+<title>Adobe Document Creation Version</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<p class="breadcrumb"><a href="index.html">File List Print Help</a> › Adobe Document Creation Version</p>
+<h1>Adobe Document Creation Version</h1>
+
+<h2>About this feature</h2>
+<p>Adobe InDesign and Illustrator documents record the version of the app that created them inside the file. When "Show Version Column" is on in <a href="05_settings.html#version-column">Settings</a>, File List Print reads this creation version from supported files and displays it.</p>
+<p>Because you can see at a glance which version each file was made with, this is useful when you want to know the version before opening a file.</p>
+
+<div class="note">
+  <strong>Note</strong>
+  Here, "creation version" is not the version of the app that first created the file, but the version of the app that last saved it. "Last-saved app version" would be more accurate, but by convention we call it the creation version.
+</div>
+
+<h2>How to turn it on</h2>
+<p>Show or hide the Version column in the Settings window. It is off by default.</p>
+<ol class="steps">
+  <li>Choose "File List Print" → "Settings…" (<kbd>⌘,</kbd>) in the menu bar.</li>
+  <li>Under "Version," turn on "Show Version Column."</li>
+  <li>A "Version" column is added between "Size" and "Kind."</li>
+  <li>The creation version of each supported file appears in turn. While being read it shows <kbd>…</kbd>, and changes to the actual value once determined.</li>
+</ol>
+
+<div class="note">
+  <strong>Note</strong>
+  Showing or hiding the Version column does not change the window size. The column widths are <a href="02_howto.html#column-widths">adjusted automatically</a> to make room for the Version column (even when "Adjust column widths automatically" is off in Settings).
+</div>
+
+<h2>Supported files</h2>
+<dl>
+  <dt>InDesign</dt>
+  <dd>.indd / .indt / .indl / .indb / .idml.</dd>
+
+  <dt>Illustrator / Photoshop</dt>
+  <dd>.ai / .ait / .eps / .psd / .psb / .pdf, and files without an extension (only those identified as Illustrator or Photoshop from their contents).</dd>
+</dl>
+<p>Other files are not supported. The Version column is left blank, and the Kind column stays as its normal display.</p>
+
+<h2>How the display changes</h2>
+<p>While the Version column is shown, supported files change as follows.</p>
+<dl>
+  <dt>Version column</dt>
+  <dd>Shows the creation version (for example, <kbd>CC 2017 (12.1.0)</kbd> or <kbd>2026 (30.3)</kbd>). Blank if it cannot be read.</dd>
+
+  <dt>Kind column</dt>
+  <dd>Instead of the macOS kind name, it changes to a more detailed, dedicated kind name (for example, <kbd>InDesign Document</kbd> or <kbd>Illustrator format</kbd>).</dd>
+</dl>
+
+<div class="warning">
+  <strong>Watch for extension spoofing</strong>
+  If a file's contents do not match its extension (for example, the contents are EPS but the extension is <kbd>.ai</kbd>), a warning mark <b style="color:#B22A22">⚠</b> appears at the start of the Kind column. This helps you spot files whose extension alone has been changed. By default both this <b style="color:#B22A22">⚠</b> mark and the kind name are shown in red. Turn off "Show kind in red for disguised extensions" in <a href="05_settings.html#red-kind">Settings</a> to make only the <b style="color:#B22A22">⚠</b> mark red, while the kind name keeps its normal color.
+</div>
+
+<div class="note">
+  <strong>About EPS files not made by Illustrator or Photoshop</strong>
+  EPS files that are not made by Illustrator or Photoshop (for example, Ghostscript, CorelDRAW, or Inkscape) show their producer in the Kind column, such as <kbd>EPS format - GPL Ghostscript 923 (eps2write) (.eps)</kbd>. Because their origin cannot be confirmed, they are always shown in red as a warning, even when the extension is <kbd>.eps</kbd>. When the producer cannot be read, it shows <kbd>Unknown producer</kbd>.
+</div>
+
+<div class="note">
+  <strong>About the Photoshop version</strong>
+  Photoshop <kbd>.psd</kbd> / <kbd>.psb</kbd> and editing-capable <kbd>.pdf</kbd> files <b>also show the version by default</b>. However, reading it takes time, so if the wait bothers you on slow media such as CD-R with many files, you can turn off "Detect Photoshop version" in <a href="05_settings.html#photoshop">Settings</a> (the kind name and color dot are still shown when off). Files saved with Photoshop 2019 or earlier have no version record, so they stay blank even when this is on. Photoshop <kbd>.eps</kbd> is shown regardless of this setting.
+</div>
+
+<h2 id="dots">Color dots at the start of each row</h2>
+<p>At the left edge of each row in the Version column, a small colored dot shows the app family of a supported file. This makes it easy to tell at a glance which files are supported and which app each document belongs to. The dot remains even when the version cannot be read and the value is blank.</p>
+<ul>
+  <li><b style="color:#FF3366">●</b> Pink: InDesign</li>
+  <li><b style="color:#FF9A00">●</b> Orange: Illustrator</li>
+  <li><b style="color:#8E8E93">●</b> Gray: PDF (whether or not it retains editing features)</li>
+  <li><b style="color:#8E8E93">○</b> Gray outline (hollow ring): EPS not made by Illustrator or Photoshop (distinguished from PDF's filled ●)</li>
+  <li><b style="color:#31A8FF">●</b> Blue: Photoshop</li>
+</ul>
+<p>These color dots are printed the same way in prints and PDFs.</p>
+
+<h2 id="detail">Version Detail (Detailed / Simple)</h2>
+<p>You can choose how precisely the version is shown, "Detailed" or "Simple." The difference is whether it shows down to the patch version (x.x.x) or limits it to (x.x).</p>
+<dl>
+  <dt>Detailed (x.x.x)</dt>
+  <dd>Shows down to the patch version (for example, <kbd>CC 2017 (12.1.0)</kbd>).</dd>
+
+  <dt>Simple (x.x)</dt>
+  <dd>Limits the version to <kbd>(x.x)</kbd> (for example, <kbd>(12.1)</kbd>). It also does not read the version of Photoshop <kbd>.psd</kbd> / <kbd>.psb</kbd> or editing-capable <kbd>.pdf</kbd> files (regardless of whether "Detect Photoshop version" is on or off). These take time to read, so they are skipped in "Simple," which favors speed.</dd>
+</dl>
+<p>"Simple" not only shortens the display but also reads less of some files. InDesign documents in particular read only the start of the file, so on slow media such as CD-R, DVD-R, or over a network, reading takes much less time. For files whose reading method does not change, such as Illustrator, the speed is almost the same.</p>
+<p>Choose it with "Version Detail" in <a href="05_settings.html#version-detail">Settings</a> (unavailable while "Show Version Column" is off).</p>
+
+<div class="note">
+  <strong>Optical discs and networks default to "Simple"</strong>
+  Windows that open a folder on a CD/DVD/BD or a network share always read in "Simple" mode, regardless of the setting (because these are slow to read). Other windows and local disks follow the setting.
+</div>
+</body>
+</html>

@@ -1,0 +1,1083 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {},
+    "%1$lld of %2$lld selected" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld項目中の%1$lld項目を選択"
+          }
+        }
+      }
+    },
+    "%lld items" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld項目"
+          }
+        }
+      }
+    },
+    "%lld pages" : {
+      "comment" : "Print preview bottom bar: page count",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldページ"
+          }
+        }
+      }
+    },
+    "%lld%%" : {},
+    "Actual Size" : {
+      "comment" : "View menu: show the print preview at 100%",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100%表示"
+          }
+        }
+      }
+    },
+    "Adjust Column Widths" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列幅を調整"
+          }
+        }
+      }
+    },
+    "Adjust column widths automatically" : {
+      "comment" : "Settings window: toggle to auto-fit list column widths",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列幅を自動的に調整"
+          }
+        }
+      }
+    },
+    "Adobe Document Version" : {
+      "comment" : "Settings: section header in the Version tab",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adobe書類のバージョン"
+          }
+        }
+      }
+    },
+    "Adobe Illustrator Document" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adobe Illustrator 書類"
+          }
+        }
+      }
+    },
+    "Alias" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エイリアス"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "comment" : "Help window toolbar: go back (accessibility)",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戻る"
+          }
+        }
+      }
+    },
+    "Below Page Number" : {
+      "comment" : "Margins popover: bottom margin",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ページ番号の下"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "Choose what to print" : {
+      "comment" : "Preview bar: tooltip of the Items button",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリントする内容を選ぶ"
+          }
+        }
+      }
+    },
+    "Click to show counts by file type" : {
+      "comment" : "Status bar tooltip: click opens the per-file-type breakdown popover",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックで種別ごとの内訳を表示"
+          }
+        }
+      }
+    },
+    "Collapse All" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて閉じる"
+          }
+        }
+      }
+    },
+    "Color Dots" : {
+      "comment" : "Print panel checkbox: draw app color dots at the start of the Version column",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "色ドット"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピー"
+          }
+        }
+      }
+    },
+    "Copy as Pathname" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスをコピー"
+          }
+        }
+      }
+    },
+    "Could not export the PDF" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDFを書き出せませんでした"
+          }
+        }
+      }
+    },
+    "Could not read the dropped folder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ドロップされたフォルダを読み込めませんでした"
+          }
+        }
+      }
+    },
+    "Date Modified" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更日"
+          }
+        }
+      }
+    },
+    "Detailed (x.x.x)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細 (x.x.x)"
+          }
+        }
+      }
+    },
+    "Detect Photoshop version" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photoshop形式のバージョンを検出する"
+          }
+        }
+      }
+    },
+    "Document" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書類"
+          }
+        }
+      }
+    },
+    "Drop folders or files" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダ・ファイルをドロップ"
+          }
+        }
+      }
+    },
+    "EPS (non-Ai/Ps)" : {
+      "comment" : "Status bar breakdown popover: generic EPS not made by Illustrator/Photoshop",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EPS（Ai / Ps以外）"
+          }
+        }
+      }
+    },
+    "EPS format - %@ (.eps)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EPS 形式 - %@ (.eps)"
+          }
+        }
+      }
+    },
+    "Expand All" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて展開"
+          }
+        }
+      }
+    },
+    "Export as CSV…" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSVとして書き出す…"
+          }
+        }
+      }
+    },
+    "Export as PDF…" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDFとして書き出す…"
+          }
+        }
+      }
+    },
+    "File List" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイル一覧"
+          }
+        }
+      }
+    },
+    "File List Print Help" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File List Printヘルプ"
+          }
+        }
+      }
+    },
+    "File List Print may need Full Disk Access. Open System Settings > Privacy & Security > Full Disk Access, turn on File List Print, then drop the folder again." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File List Printにフルディスクアクセスが必要な可能性があります。「システム設定 > プライバシーとセキュリティ > フルディスクアクセス」でFile List Printをオンにしてから、もう一度フォルダをドロップしてください。"
+          }
+        }
+      }
+    },
+    "Folder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダ"
+          }
+        }
+      }
+    },
+    "Forward" : {
+      "comment" : "Help window toolbar: go forward (accessibility)",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "進む"
+          }
+        }
+      }
+    },
+    "General" : {
+      "comment" : "Settings window: tab and section title for app-wide options",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
+          }
+        }
+      }
+    },
+    "Hello, world!" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "こんにちは、世界！"
+          }
+        }
+      }
+    },
+    "Help" : {
+      "comment" : "Dock menu: open the help window",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルプ"
+          }
+        }
+      }
+    },
+    "Hide Status Bar" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステータスバーを隠す"
+          }
+        }
+      }
+    },
+    "Illustrator EPS format (.eps)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illustrator EPS 形式 (.eps)"
+          }
+        }
+      }
+    },
+    "Illustrator Template format (.ait)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illustrator Template 形式 (.ait)"
+          }
+        }
+      }
+    },
+    "Illustrator format (.ai)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illustrator 形式 (.ai)"
+          }
+        }
+      }
+    },
+    "InDesign Book (.indb)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InDesign ブック (.indb)"
+          }
+        }
+      }
+    },
+    "InDesign Document (.indd)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InDesign ドキュメント (.indd)"
+          }
+        }
+      }
+    },
+    "InDesign Library (.indl)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InDesign ライブラリ (.indl)"
+          }
+        }
+      }
+    },
+    "InDesign Markup (.idml)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InDesign マークアップ (.idml)"
+          }
+        }
+      }
+    },
+    "InDesign Template (.indt)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InDesign テンプレート (.indt)"
+          }
+        }
+      }
+    },
+    "Items" : {
+      "comment" : "Preview bar: button that opens the list of print items",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示項目"
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種類"
+          }
+        }
+      }
+    },
+    "Landscape" : {
+      "comment" : "Print preview bar: orientation",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "横"
+          }
+        }
+      }
+    },
+    "Large Document format (.psb)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビッグドキュメント形式 (.psb)"
+          }
+        }
+      }
+    },
+    "Left" : {
+      "comment" : "Margins popover",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左"
+          }
+        }
+      }
+    },
+    "List" : {
+      "comment" : "Settings window: section header for list options",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リスト"
+          }
+        }
+      }
+    },
+    "List Formatting" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストの体裁"
+          }
+        }
+      }
+    },
+    "List View" : {
+      "comment" : "Toolbar and View menu: show the list",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リスト表示"
+          }
+        }
+      }
+    },
+    "Margins" : {
+      "comment" : "Print preview bar: button that opens the margin settings",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マージン"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前"
+          }
+        }
+      }
+    },
+    "No Printer" : {
+      "comment" : "Margins popover: shown when no printer is installed",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリンタがありません"
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なし"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定を開く"
+          }
+        }
+      }
+    },
+    "Open in New Window" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新規ウインドウで表示"
+          }
+        }
+      }
+    },
+    "PDF with Illustrator native data (.pdf)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF - Illustrator 編集機能保持 (.pdf)"
+          }
+        }
+      }
+    },
+    "PDF with Photoshop native data (.pdf)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF - Photoshop 編集機能保持 (.pdf)"
+          }
+        }
+      }
+    },
+    "PDF without native data (Ai, Ps) (.pdf)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF - 編集機能なし (Ai, Ps) (.pdf)"
+          }
+        }
+      }
+    },
+    "Page Setup…" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ページ設定…"
+          }
+        }
+      }
+    },
+    "Paper" : {
+      "comment" : "Print preview bar: paper size popup",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用紙"
+          }
+        }
+      }
+    },
+    "Photoshop EPS format (.eps)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photoshop EPS 形式 (.eps)"
+          }
+        }
+      }
+    },
+    "Photoshop format (.psd)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photoshop 形式 (.psd)"
+          }
+        }
+      }
+    },
+    "Portrait" : {
+      "comment" : "Print preview bar: orientation",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縦"
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "comment" : "Toolbar and View menu: show the print preview",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレビュー"
+          }
+        }
+      }
+    },
+    "Print Columns" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "印刷する列"
+          }
+        }
+      }
+    },
+    "Printer" : {
+      "comment" : "Margins popover: printer popup",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリンタ"
+          }
+        }
+      }
+    },
+    "Printer Printable Area" : {
+      "comment" : "Print preview bar: checkbox to show the dashed edge of the printer's printable area",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリンタ印刷領域"
+          }
+        }
+      }
+    },
+    "Prints at %@ mm" : {
+      "comment" : "Margins popover: the margin is smaller than the printer can print; %@ = actual margin",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@mmで印刷されます"
+          }
+        }
+      }
+    },
+    "Print…" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリント…"
+          }
+        }
+      }
+    },
+    "Quit when all windows are closed" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウがすべて閉じたら終了する"
+          }
+        }
+      }
+    },
+    "Reset to Defaults" : {
+      "comment" : "Margins popover",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初期値に戻す"
+          }
+        }
+      }
+    },
+    "Right" : {
+      "comment" : "Margins popover",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右"
+          }
+        }
+      }
+    },
+    "Scale" : {
+      "comment" : "Preview bar: print scale (percent)",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大縮小"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定…"
+          }
+        }
+      }
+    },
+    "Show Status Bar" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステータスバーを表示"
+          }
+        }
+      }
+    },
+    "Show Version Column" : {
+      "comment" : "View menu: show the Version column",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン列を表示"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finderに表示"
+          }
+        }
+      }
+    },
+    "Show kind in red for disguised extensions" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡張子の偽装または非Ai/PsのEPSは種類を赤文字にする"
+          }
+        }
+      }
+    },
+    "Show the edge of the area your printer can print on (not printed)" : {
+      "comment" : "Print preview bar: tooltip of Printer Printable Area",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリンタが印刷できる範囲の境目を破線で示します（印刷はされません）"
+          }
+        }
+      }
+    },
+    "Simple (x.x)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簡易 (x.x)"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイズ"
+          }
+        }
+      }
+    },
+    "Space Between List and Page Number" : {
+      "comment" : "Margins popover",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストとページ番号の間隔"
+          }
+        }
+      }
+    },
+    "Stripe list background" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストの背景をストライプにする"
+          }
+        }
+      }
+    },
+    "Switch between the list and a print preview" : {
+      "comment" : "Toolbar: tooltip of the list / preview switch",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストとプリントのプレビューを切り替えます"
+          }
+        }
+      }
+    },
+    "Template" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Template"
+          }
+        }
+      }
+    },
+    "This printer can’t print near the edges of the paper: top %1$@, bottom %2$@, left %3$@, right %4$@ mm." : {
+      "comment" : "Margins popover: unprintable edges of the selected printer",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このプリンタが印刷できない端：上%1$@・下%2$@・左%3$@・右%4$@mm"
+          }
+        }
+      }
+    },
+    "Top" : {
+      "comment" : "Margins popover",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明"
+          }
+        }
+      }
+    },
+    "Unknown producer" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成元不明"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン"
+          }
+        }
+      }
+    },
+    "Version Detail" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョンの精度"
+          }
+        }
+      }
+    },
+    "View" : {
+      "comment" : "Toolbar: list / preview switch (accessibility label)",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示"
+          }
+        }
+      }
+    },
+    "Wrap Text" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "折り返す"
+          }
+        }
+      }
+    },
+    "Zoom In" : {
+      "comment" : "Print preview bottom bar",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大"
+          }
+        }
+      }
+    },
+    "Zoom Out" : {
+      "comment" : "Print preview bottom bar",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縮小"
+          }
+        }
+      }
+    },
+    "Zoom to Fit" : {
+      "comment" : "View menu: fit the whole page of the print preview in the window",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全体表示"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

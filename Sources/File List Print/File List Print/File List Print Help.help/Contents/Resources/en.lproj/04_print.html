@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="AppleTitle" content="Printing and Exporting">
+<title>Printing and Exporting</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<p class="breadcrumb"><a href="index.html">File List Print Help</a> › Printing and Exporting</p>
+<h1>Printing and Exporting</h1>
+<p>The list you are viewing can be kept as a print, PDF, or CSV. If you output it with the versions shown, you get a record that tells you the contents and their versions without opening any files. Print the contents of a CD-R or DVD-R and keep it together with the disc, and you can check what is inside without mounting it.</p>
+
+<h2>Printing</h2>
+<ol class="steps">
+  <li>Expand the list to the state you want to print (use Expand All if needed). You can check the result in the <a href="#preview">preview</a>.</li>
+  <li>Choose "Print…" (<kbd>⌘P</kbd>) from the "File" menu, or click the Print button in the toolbar.</li>
+  <li>The standard macOS print dialog opens. Check the preview, then print or save as PDF.</li>
+</ol>
+
+<div class="note">
+  <strong>Note</strong>
+  What gets printed is "the state currently expanded in the list." The contents of collapsed folders are not printed. To show every level, use Expand All first.
+</div>
+
+<h3>What is printed</h3>
+<ul>
+  <li><strong>Header</strong>: the icon, name, and total size of the open folder (or volume). The print date and time appears at the far right.</li>
+  <li><strong>List</strong>: the same columns as in the window. Folders show a mark indicating their expanded state (∨ / &gt;). Icons are printed as well. When the Version column is shown and "Color Dots" is turned on in the print options, the <a href="03_version.html#dots">color dots at the start of each row</a> are printed too.</li>
+  <li><strong>Footer</strong>: the page number.</li>
+</ul>
+
+<h3>Column widths</h3>
+<p>When printing, column widths are always set automatically. The "Date Modified," "Size," "Version," and "Kind" columns are sized to just fit the printed contents, and all the remaining width goes to the "Name" column. The column widths in the window and the "Adjust column widths automatically" setting do not affect this.</p>
+
+<h3 id="orientation">Page orientation</h3>
+<p>The default is portrait. When names or kinds are long and overlap the text in the column to their right, first switch the paper to landscape in the <a href="#preview">preview</a> or the print dialog. If they still overlap in landscape, turn on "Wrap Text" in the print options.</p>
+
+<h3 id="pagesetup">Page setup and scaling</h3>
+<p>Choose "Page Setup…" (<kbd>⇧⌘P</kbd>) from the "File" menu to set the paper size, orientation, and scale. Everything that is printed (text, icons, column widths, row heights, and page numbers) is enlarged or reduced by the scale percentage. The <a href="#margins">margins</a> do not change. A smaller scale fits more rows on a page and gives the Name column more room.</p>
+<p>The scale can be from 50% to 200%. A value outside this range becomes 50% or 200%. You can also change the scale in the print dialog, and it applies to the preview and PDF export as well. The setting is remembered even after you quit the app.</p>
+<p>When enlarged, the rightmost columns may not fit on portrait paper. In that case, switch the paper to landscape, or remove the Date Modified and Size columns.</p>
+
+<h3>Wrapping of long names and kinds</h3>
+<p>By default, names and kinds are printed on a single line. When a kind does not fit the column width, its end is truncated with "…". In portrait with the Version column shown, the trailing "(.pdf)" of PDF kind names is omitted to save space. A name longer than its column may overlap the text in the column to its right (see <a href="#orientation">Page orientation</a>).</p>
+<p>Turn on "Wrap Text" in the print options to wrap names and kinds that do not fit the column width, so the full text is printed (that row becomes taller). Names are file names, so they may wrap at any position, but the extension (such as <kbd>.indd</kbd>) is never split.</p>
+
+<h3 id="options">The "File List Print" print options</h3>
+<p>The "File List Print" options in the print dialog let you switch this app's own settings. Your changes are kept for the next print. You can change the same options in the <a href="#preview">preview</a>.</p>
+<dl>
+  <dt>Date Modified / Size</dt>
+  <dd>Whether to include these columns in the print. Removing them gives the Name column that much more width.</dd>
+
+  <dt>Wrap Text</dt>
+  <dd>Turns wrapping of names and kinds on or off. When on, text that does not fit the column width wraps so the full text is printed. When off, each is printed on a single line (off by default).</dd>
+
+  <dt>Color Dots</dt>
+  <dd>Whether to print each app's <a href="03_version.html#dots">color dot</a> at the start of the Version column (off by default). When off, the version text starts at the left edge of the column. Unavailable when the Version column is not shown.</dd>
+</dl>
+
+<div class="note">
+  <strong>About the total size</strong>
+  When printing the root of a volume, the total used space of the entire disk is shown immediately. For an ordinary folder, the contents are totaled, but if this does not finish within 3 seconds the size is not shown (so that no incomplete value is displayed).
+</div>
+
+<h2 id="preview">Print preview</h2>
+<p>Switch the window to the preview to check the result before you print. Use the switch at the right of the toolbar, or "List View" (<kbd>⌘1</kbd>) and "Preview" (<kbd>⌘2</kbd>) in the "View" menu.</p>
+<p>The preview also reflects "the state currently expanded in the list." Expand All, Collapse All, and Adjust Column Widths are unavailable during the preview. To expand or collapse folders, go back to the list view.</p>
+
+<h3>Preview options</h3>
+<p>The options above the preview are remembered even after you quit the app, and are carried over to the print dialog (except "Printer Printable Area").</p>
+<dl>
+  <dt>Paper and Portrait / Landscape</dt>
+  <dd>The paper size and orientation. Changes you make in <a href="#pagesetup">Page Setup</a> or the print dialog are reflected in the preview. If you choose a paper size that is not in the list, the paper in the preview does not change.</dd>
+
+  <dt>Scale</dt>
+  <dd>Enlarges or reduces everything that is printed (%). The arrows change it in steps of 5%. This is the same value as the scale in <a href="#pagesetup">Page Setup</a> and the print dialog.</dd>
+
+  <dt>Items</dt>
+  <dd>Click to choose Date Modified, Size, Wrap Text, and Color Dots, which change what is printed. These are the same as the <a href="#options">"File List Print" options</a> in the print dialog.</dd>
+
+  <dt>Printer Printable Area</dt>
+  <dd>Shows the edge of the area your printer can print on as a gray dashed line. The line appears only in the preview and is not printed. It is not shown when the printer can print to the edges of the paper.</dd>
+
+  <dt>Margins</dt>
+  <dd>Sets the margins and the printer (see <a href="#margins">Margins</a>).</dd>
+</dl>
+
+<h3 id="margins">Margins</h3>
+<p>Click "Margins" to set the following. Margins are in millimeters.</p>
+<dl>
+  <dt>Printer</dt>
+  <dd>The printer to use. The width of the edges that cannot be printed differs by printer, so the preview follows the printer you choose. The print dialog also opens with this printer.</dd>
+
+  <dt>Top, Left, Right</dt>
+  <dd>The margins from the edges of the paper.</dd>
+
+  <dt>Space Between List and Page Number</dt>
+  <dd>The minimum space between the last row of the list and the page number. The page number stays in a fixed position, so the space is larger on pages with fewer rows.</dd>
+
+  <dt>Below Page Number</dt>
+  <dd>The space from the page number to the bottom edge of the paper.</dd>
+</dl>
+<p>If a margin is smaller than the edge your printer cannot print on, its value turns orange and the margin that will actually be printed is shown. "Reset to Defaults" restores the default margins.</p>
+
+<h3>Zoom and move the preview</h3>
+<ul>
+  <li>To zoom, use "Zoom In" (<kbd>⌘+</kbd>) and "Zoom Out" (<kbd>⌘-</kbd>) in the "View" menu, the magnifying glasses at the bottom of the window, or a pinch on the trackpad.</li>
+  <li>"Zoom to Fit" (<kbd>⌘0</kbd>) in the "View" menu fits a whole page in the window. The preview also starts at this size. "Actual Size" (<kbd>⌥⌘0</kbd>) returns to 100%.</li>
+  <li>At 100%, the paper is shown at its actual size. If the size of the display cannot be determined, it is not shown at actual size.</li>
+  <li>Drag the paper to move the view.</li>
+  <li>Press <kbd>Page Down</kbd> or <kbd>Page Up</kbd> to scroll by one sheet. Press <kbd>Home</kbd> to go to the first page, or <kbd>End</kbd> to go to the last page.</li>
+</ul>
+
+<h2>Export as PDF</h2>
+<p>You can save what the <a href="#preview">preview</a> shows as a PDF file. You can also export from the list view.</p>
+<ol class="steps">
+  <li>Expand the list to the state you want to export. Set the paper and margins in the preview.</li>
+  <li>Choose "Export as PDF…" (<kbd>⌘E</kbd>) from the "File" menu.</li>
+  <li>Choose a destination and save.</li>
+</ol>
+<p>The dashed line of "Printer Printable Area" is not included in the PDF.</p>
+
+<h2>Export as CSV</h2>
+<p>You can save the contents of the list as a CSV file that opens in spreadsheet apps. This is handy when you want to keep a searchable catalog.</p>
+<ol class="steps">
+  <li>Expand the list to the state you want to export.</li>
+  <li>Choose "Export as CSV…" (<kbd>⇧⌘E</kbd>) from the "File" menu.</li>
+  <li>Choose a destination and save.</li>
+</ol>
+<p>As with printing, what gets exported is "the state currently expanded in the list." The Name column uses indentation so that the hierarchy is clear.</p>
+
+<div class="note">
+  <strong>Tip</strong>
+  The exported CSV opens directly in Excel (it is set up so the text does not become garbled).
+</div>
+</body>
+</html>

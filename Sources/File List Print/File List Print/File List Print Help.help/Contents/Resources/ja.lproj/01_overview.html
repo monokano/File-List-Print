@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="AppleTitle" content="File List Printについて">
+<title>File List Printについて</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<p class="breadcrumb"><a href="index.html">File List Printヘルプ</a> › File List Printについて</p>
+<h1>File List Printについて</h1>
+
+<h2>何をするアプリか</h2>
+<p>File List Printは、フォルダやボリュームの中身をFinderのリスト表示のように一覧にして、そのままプリントできるアプリです。サブフォルダを展開した状態のまま、名前、変更日、サイズ、種類を整えて紙やPDFに出力できます。</p>
+<p>CD-R等の記録メディアの内容をプリントしておけば、パソコンがなくても何が入っているかを確認できます。納品するデータや受け取ったデータの一覧をプリントやPDFで残しておけば、相手との内容確認がスムーズになり、後から見返す記録にもなります。</p>
+<p>InDesignやIllustratorの書類を扱う方向けに、Adobe書類の作成バージョンを一覧に表示する<a href="03_version.html">バージョン列</a>も用意しています（デフォルトではオフです）。</p>
+
+<h2>リストの列</h2>
+<p>リストには次の4列があります。</p>
+<dl>
+  <dt>名前</dt>
+  <dd>ファイル、フォルダのアイコンと名前。フォルダは &gt; で展開できます。</dd>
+
+  <dt>変更日</dt>
+  <dd>最終更新日時。</dd>
+
+  <dt>サイズ</dt>
+  <dd>ファイルのサイズ。フォルダは合計を計算せず <kbd>--</kbd> と表示します。</dd>
+
+  <dt>種類</dt>
+  <dd>ファイルの種類。macOSが判定した種類名を表示します。</dd>
+</dl>
+<p><a href="05_settings.html#version-column">設定</a>の「バージョン列を表示」をオンにすると、「サイズ」と「種類」の間に<a href="03_version.html">「バージョン」列</a>が表示されます。</p>
+
+<h2>表示されないもの、特別な扱い</h2>
+<ul>
+  <li><strong>不可視ファイル</strong>（ドットファイルや不可視フラグ付きのファイル）は表示しません。</li>
+  <li><strong>アプリケーション（.app）やパッケージ</strong>は、中身を展開せず1つのファイルとして扱います。</li>
+  <li><strong>エイリアス、シンボリックリンク</strong>は、リンク先を追わず、リンクそのものを1項目として表示します。</li>
+</ul>
+
+<div class="note">
+  <strong>メモ</strong>
+  リストはフォルダを読み込んだ時点の一覧（スナップショット）です。あとからFinderなどで中身が変わっても、自動では更新されません。
+</div>
+
+<h2>記憶される設定</h2>
+<p>次の状態はアプリを終了しても記憶され、次回起動時に復元されます。</p>
+<ul>
+  <li>ウインドウのサイズと位置</li>
+  <li>各列の幅と並び順</li>
+  <li>ステータスバーの表示／非表示</li>
+  <li><a href="05_settings.html">設定ウインドウ</a>の各項目</li>
+  <li>プリントの設定（プリンタ、用紙、縦 / 横、拡大縮小、マージン、「変更日」「サイズ」「折り返す」「色ドット」）</li>
+  <li>プレビューの「プリンタ印刷領域」の表示／非表示</li>
+</ul>
+<p>並べ替え（ソート）の状態は記憶されません。フォルダを開くたびに「名前の昇順」から始まります。</p>
+</body>
+</html>

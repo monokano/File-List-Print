@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="AppleTitle" content="About File List Print">
+<title>About File List Print</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<p class="breadcrumb"><a href="index.html">File List Print Help</a> › About File List Print</p>
+<h1>About File List Print</h1>
+
+<h2>What this app does</h2>
+<p>File List Print shows the contents of a folder or volume in a list like Finder's list view, ready to print. With subfolders expanded as you like, it lays out names, modification dates, sizes, and kinds neatly on paper or in a PDF.</p>
+<p>Print the contents of recording media such as a CD-R, and you can check what is on it without a computer. Keeping a printed or PDF list of the data you deliver or receive also makes it easier to check the contents with the other party, and gives you a record to look back on later.</p>
+<p>For people who work with InDesign and Illustrator documents, an optional <a href="03_version.html">Version column</a> shows the creation version of Adobe documents (off by default).</p>
+
+<div class="note">
+  <strong>Note</strong>
+  Here, "creation version" is not the version of the app that first created the file, but the version of the app that last saved it. "Last-saved app version" would be more accurate, but by convention we call it the creation version.
+</div>
+
+<h2>List columns</h2>
+<p>The list has the following 4 columns.</p>
+<dl>
+  <dt>Name</dt>
+  <dd>The icon and name of the file or folder. Folders can be expanded with &gt;.</dd>
+
+  <dt>Date Modified</dt>
+  <dd>The date and time of last modification.</dd>
+
+  <dt>Size</dt>
+  <dd>The file size. Folders are not totaled and show <kbd>--</kbd>.</dd>
+
+  <dt>Kind</dt>
+  <dd>The kind of file. Shows the kind name as determined by macOS.</dd>
+</dl>
+<p>When "Show Version Column" is on in <a href="05_settings.html#version-column">Settings</a>, a <a href="03_version.html">"Version" column</a> is shown between "Size" and "Kind."</p>
+
+<h2>What is hidden, and special handling</h2>
+<ul>
+  <li><strong>Invisible files</strong> (dot files and files with the hidden flag) are not shown.</li>
+  <li><strong>Applications (.app) and packages</strong> are treated as a single file; their contents are not expanded.</li>
+  <li><strong>Aliases and symbolic links</strong> are shown as a single item; the link is not followed to its target.</li>
+</ul>
+
+<div class="note">
+  <strong>Note</strong>
+  The list is a snapshot taken at the moment the folder was loaded. If the contents change afterward in Finder or elsewhere, the list is not updated automatically.
+</div>
+
+<h2>Saved settings</h2>
+<p>The following are remembered even after you quit the app, and are restored the next time you launch it.</p>
+<ul>
+  <li>Window size and position</li>
+  <li>The width and order of each column</li>
+  <li>The status bar's shown/hidden state</li>
+  <li>Every item in the <a href="05_settings.html">Settings window</a></li>
+  <li>The print options (printer, paper, orientation, scale, margins, Date Modified, Size, Wrap Text, Color Dots)</li>
+  <li>Whether "Printer Printable Area" is shown in the preview</li>
+</ul>
+<p>The sort state is not remembered. Each time you open a folder, it starts sorted by name in ascending order.</p>
+</body>
+</html>
