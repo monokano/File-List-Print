@@ -174,6 +174,14 @@ struct OutlineList: NSViewRepresentable {
 
         context.coordinator.outlineView = ov
 
+        // システム設定「スクロールバーを表示」の変更で最終列の右余白が変わる（lastColumnTrailingInset）。
+        // セレクタ方式の登録は Coordinator の解放時に自動で外れる。
+        NotificationCenter.default.addObserver(
+            context.coordinator,
+            selector: #selector(Coordinator.preferredScrollerStyleDidChange(_:)),
+            name: NSScroller.preferredScrollerStyleDidChangeNotification,
+            object: nil)
+
         // 印刷用スナップショットのプロバイダを登録
         let coord = context.coordinator
         onRegisterPrintRowProvider?({ [weak coord] in coord?.printRows() ?? [] })
@@ -241,6 +249,38 @@ struct OutlineList: NSViewRepresentable {
         ov.headerView?.needsDisplay = true
     }
 
+    /// 右端の列のセルのテキスト右余白（セル右端からの距離）。
+    /// - スクロールバーが「常に表示」（legacy）：スクロールバーはリストの外に場所を取る。2pt
+    ///   （＋セル外の 6pt で、文字とスクロールバーの間が 8pt）。
+    /// - それ以外（overlay）：スクロールバーがリストの上に重なる（幅 17pt）。13pt
+    ///   （＋6pt で、文字と表示域の右端の間が 19pt）。
+    /// 2026-12-08 ユーザー確定（ステップ52 の 8／25pt は、列が 12pt はみ出していた状態での値。ステップ53 で直した）。
+    static func lastColumnTrailingInset() -> CGFloat {
+        // 右端の列のセルは、.fullWidth スタイルの余白で表示域の右端より 6pt 内側で終わる。
+        // 文字と表示域の右端の間＝6＋この値。
+        let edgePadding: CGFloat = 6
+        let gap: CGFloat = 8
+        guard NSScroller.preferredScrollerStyle == .overlay else { return gap - edgePadding }  // 2pt
+        // overlay は、はみ出しを直す前（ステップ52）にユーザーが確認した見た目に合わせる：
+        // 文字と表示域の右端の間 19pt（スクロールバー 17pt＋2pt）。
+        return NSScroller.scrollerWidth(for: .regular, scrollerStyle: .overlay) + 2 - edgePadding  // 13pt
+    }
+
+    /// 見出しの左右パディングを現在の列の並びに合わせて設定し直す。
+    /// 名前列は 0、それ以外は 5、最終列だけ右 15（`makeColumn` の初期値と同じ規則）。
+    /// 列の並べ替えで最終列が入れ替わるため、並びが変わるたびに呼ぶ。
+    static func applyHeaderPaddings(_ ov: NSOutlineView) {
+        let lastID = ov.tableColumns.last?.identifier.rawValue
+        for tc in ov.tableColumns {
+            guard let cell = tc.headerCell as? PaddedHeaderCell else { continue }
+            let id = tc.identifier.rawValue
+            let isName = (id == "name")
+            cell.leftPadding  = isName ? 0 : 5
+            cell.rightPadding = isName ? 0 : (id == lastID ? 15 : 5)
+        }
+        ov.headerView?.needsDisplay = true
+    }
+
     /// 列構成（`columns`）に合わせてテーブルの列を増減・並べ替えする。
     /// バージョン列の出入りではウインドウ幅は変えず、列幅の自動調整（設定に関わらず）で名前列に吸収させる。
     private func reconcileColumns(ov: NSOutlineView, coord: Coordinator) {
@@ -273,6 +313,9 @@ struct OutlineList: NSViewRepresentable {
             }
         }
         ov.outlineTableColumn = ov.tableColumns.first
+
+        // 列の増減・並べ替えで最終列が変わりうるので見出しの右パディングを合わせる
+        Self.applyHeaderPaddings(ov)
 
         // 種類列の色はスイッチ状態で変わる。種類列セルは作り直されないため毎回適用する。
         applyHeaderTextColors(ov)
@@ -599,7 +642,26 @@ struct OutlineList: NSViewRepresentable {
             cell.configure(version: item.displayVersion,
                            family: item.appFamily,
                            dimmed: item.isDimmed)
+            let trailingConstant = -cellTrailing("version", ov: ov)
+            if cell.trailingConstraint?.constant != trailingConstant {
+                cell.trailingConstraint?.constant = trailingConstant
+            }
             return cell
+        }
+
+        /// セルのテキスト右端からセル右端までの余白。最終列だけ `lastColumnTrailingInset`、他は 7pt。
+        /// 最終列の判定は parent.columns ではなく ov.tableColumns（並べ替えの保存が1tick遅れるため）。
+        func cellTrailing(_ colID: String, ov: NSOutlineView) -> CGFloat {
+            colID == ov.tableColumns.last?.identifier.rawValue
+                ? OutlineList.lastColumnTrailingInset() : 7
+        }
+
+        /// システム設定「スクロールバーを表示」が変わった。最終列の右余白が変わるので
+        /// セルを作り直して付け替え、列幅を自動調整し直す。
+        @objc func preferredScrollerStyleDidChange(_ notification: Notification) {
+            guard let ov = outlineView else { return }
+            ov.reloadData()
+            scheduleAutoAdjust()
         }
 
         private func makeTextCell(ov: NSOutlineView, colID: String, item: FileItem) -> NSView {
@@ -619,15 +681,21 @@ struct OutlineList: NSViewRepresentable {
                 field.translatesAutoresizingMaskIntoConstraints = false
                 field.alignment = parent.columns.first { $0.id == colID }?.alignment ?? .natural
                 cellView.addSubview(field); cellView.textField = field
-                let isLast = (colID == parent.columns.last?.id)
+                let trailing = field.trailingAnchor.constraint(
+                    equalTo: cellView.trailingAnchor, constant: -7)
+                cellView.trailingConstraint = trailing
                 NSLayoutConstraint.activate([
                     field.leadingAnchor.constraint(
                         equalTo: cellView.leadingAnchor, constant: 7),
-                    field.trailingAnchor.constraint(
-                        equalTo: cellView.trailingAnchor,
-                        constant: isLast ? -17 : -7),
+                    trailing,
                     field.centerYAnchor.constraint(equalTo: cellView.centerYAnchor),
                 ])
+            }
+            // 右余白は cellTrailing（最終列はスクロールバーの種類で変わる。adjustColumnWidths と対応）。
+            // 列の並べ替え・スクロールバー設定の変更があるので、再利用セルでも毎回決め直す。
+            let trailingConstant = -cellTrailing(colID, ov: ov)
+            if cellView.trailingConstraint?.constant != trailingConstant {
+                cellView.trailingConstraint?.constant = trailingConstant
             }
             switch colID {
             case "date":    field.stringValue = item.displayDate
@@ -738,9 +806,9 @@ struct OutlineList: NSViewRepresentable {
 
             // セルのテキスト開始位置（左インセット）。makeTextCell=7／VersionCell はドット領域ぶん 21。
             func leftInset(_ id: String) -> CGFloat { id == "version" ? 21 : 7 }
-            // 右余白は希望の12pt。ただし最終列は makeTextCell が trailing 17pt を取るので省略防止に17pt。
-            let lastID = ov.tableColumns.last?.identifier.rawValue
-            func rightPad(_ id: String) -> CGFloat { (id == lastID && id != "version") ? 17 : 12 }
+            // 右余白＝セルのテキスト右余白（cellTrailing）＋5pt。最終列以外は 7+5＝希望の12pt。
+            // 最終列はスクロールバーの種類で変わる（lastColumnTrailingInset）。セル側と同じ値を使わないと省略される。
+            func rightPad(_ id: String) -> CGFloat { cellTrailing(id, ov: ov) + 5 }
 
             // 変更日・サイズ・バージョン・種類を内容＋余白に（各列とも最小幅は下回らない）
             var newWidths: [String: CGFloat] = [:]
@@ -761,6 +829,17 @@ struct OutlineList: NSViewRepresentable {
             // 反映（width 変更の KVO で onColumnWidthChanged が呼ばれ、保存もされる）
             for (id, w) in newWidths {
                 ov.tableColumn(withIdentifier: NSUserInterfaceItemIdentifier(id))?.width = w
+            }
+
+            // 列の実際の右端を表示幅にぴったり合わせる。.fullWidth スタイルは列の左右端に
+            // 6pt ずつ余白を足すので、列幅の合計＝表示幅だとリストが 12pt はみ出す
+            // （右端の列の右 6pt が隠れ、ウインドウを広げると AppKit が収め直して余白が
+            // 12pt 広がって見えた。2026-12-08 デバッガで実測）。余白は固定値にせず実位置で測る。
+            if let nameCol = ov.tableColumn(withIdentifier: NSUserInterfaceItemIdentifier("name")),
+               let lastIndex = ov.tableColumns.indices.last {
+                let overflow = ov.rect(ofColumn: lastIndex).maxX - visible
+                let fitted = max(nameCol.minWidth, nameCol.width - overflow)
+                if fitted != nameCol.width { nameCol.width = fitted }
             }
         }
 
@@ -883,7 +962,16 @@ struct OutlineList: NSViewRepresentable {
             guard !isAdjustingColumns, let ov = outlineView else { return }
             let order = ov.tableColumns.map { $0.identifier.rawValue }.filter { $0 != "name" }
             DispatchQueue.main.async { [weak self] in
-                self?.parent.onColumnOrderChanged?(order)
+                guard let self else { return }
+                self.parent.onColumnOrderChanged?(order)
+                // 並べ替えで最終列が入れ替わると、最終列だけの右余白（見出し 15pt・セル 17pt・
+                // 列幅計算の rightPad 17pt）の対象が変わる。見出しを直し、セルを作り直して
+                // 余白を付け替え、列幅を自動調整し直す（以前は展開し直すまで古い余白のままで、
+                // 種類列が省略されたり右端に来たサイズ列の位置がずれたりした）。
+                // 同期処理だとドラッグ確定の途中なので、1tick遅らせて行う。
+                OutlineList.applyHeaderPaddings(ov)
+                ov.reloadData()
+                self.scheduleAutoAdjust()
             }
         }
 
@@ -910,6 +998,10 @@ private final class TextCell: NSTableCellView {
 
     /// 偽装行のときだけ設定（nil = 通常テキスト。通常時は textColor を系の自動管理に任せる）。
     var warning: Warning? { didSet { applyWarning() } }
+
+    /// テキスト右端の制約。最終列なら 17pt・それ以外は 7pt。列の並べ替えで最終列が
+    /// 入れ替わるため、作成時に固定せずセル再利用のたびに `makeTextCell` が設定し直す。
+    var trailingConstraint: NSLayoutConstraint?
 
     override var backgroundStyle: NSView.BackgroundStyle { didSet { applyWarning() } }
 
@@ -973,6 +1065,8 @@ private class NameCell: NSTableCellView {
 private class VersionCell: NSTableCellView {
     private let dot   = NSView()
     private let label = NSTextField(labelWithString: "")
+    /// バージョン文字の右端の制約（`makeVersionCell` が `cellTrailing` で設定し直す）
+    var trailingConstraint: NSLayoutConstraint?
     private var currentFamily: AppFamily?
 
     override init(frame: NSRect) { super.init(frame: frame); setup() }
@@ -989,13 +1083,16 @@ private class VersionCell: NSTableCellView {
         label.translatesAutoresizingMaskIntoConstraints = false
         addSubview(dot); addSubview(label)
         textField = label
+        // 右余白は列の位置（最終列か）とスクロールバーの種類で変わるので makeVersionCell が設定し直す
+        let trailing = label.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -7)
+        trailingConstraint = trailing
         NSLayoutConstraint.activate([
             dot.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 7),
             dot.centerYAnchor.constraint(equalTo: centerYAnchor),
             dot.widthAnchor.constraint(equalToConstant: 8),
             dot.heightAnchor.constraint(equalToConstant: 8),
             label.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 21),
-            label.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -7),
+            trailing,
             label.centerYAnchor.constraint(equalTo: centerYAnchor),
         ])
     }

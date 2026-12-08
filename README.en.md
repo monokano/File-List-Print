@@ -8,7 +8,7 @@ A desktop app for macOS
 
 ## Download
 
-[File-List-Print-400.zip](https://github.com/monokano/File-List-Print/releases/download/4.0.0/File-List-Print-400.zip)
+[File-List-Print-401.zip](https://github.com/monokano/File-List-Print/releases/download/4.0.1/File-List-Print-401.zip)
 <br>[Release notes](https://github.com/monokano/File-List-Print/releases)
 
 ## What it does

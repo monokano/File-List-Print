@@ -8,7 +8,7 @@ macOS用デスクトップアプリ
 
 ## ダウンロード
 
-[File-List-Print-400.zip](https://github.com/monokano/File-List-Print/releases/download/4.0.0/File-List-Print-400.zip)
+[File-List-Print-401.zip](https://github.com/monokano/File-List-Print/releases/download/4.0.1/File-List-Print-401.zip)
 <br>[更新内容](https://github.com/monokano/File-List-Print/releases)
 
 ## 用途
